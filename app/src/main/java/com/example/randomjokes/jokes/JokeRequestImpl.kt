@@ -14,7 +14,13 @@ class JokeRequestImpl : JokeRequest {
         val response = khttp.get(
             url = "https://icanhazdadjoke.com/search",
             headers = mapOf("Accept" to "application/json"),
-            params = mapOf("page" to currentPage.toString(), "limit" to "10", "user-agent" to "myapp", "Accept" to "application/json", "search" to "list all jokes")
+            params = mapOf(
+                "page" to currentPage.toString(),
+                "limit" to "10",
+                "user-agent" to "myapp",
+                "Accept" to "application/json",
+                "search" to "list all jokes"
+            )
         )
         val obj = response.jsonObject.getJSONArray("results")
         val result = Array(obj.length()) { i -> obj.getJSONObject(i).getString("joke") }
