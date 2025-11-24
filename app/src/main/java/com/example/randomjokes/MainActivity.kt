@@ -1,5 +1,6 @@
 package com.example.randomjokes
 
+import android.R.attr.onClick
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -8,6 +9,7 @@ import androidx.activity.viewModels
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -49,11 +51,12 @@ fun Greeting(viewModel: JokesViewModel, modifier: Modifier = Modifier) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(
+        SelectionContainer() {
+            Text(
             //display current joke
             text = jokesState.value.joke,
             modifier = modifier
-        )
+        )}
         Text(
             //display how many jokes left in the queue
             text = "Jokes remaining: ${jokesState.value.jokesRemaining}"
