@@ -2,17 +2,13 @@ package com.example.randomjokes.jokes
 
 import android.util.Log
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.newSingleThreadContext
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import kotlinx.coroutines.withContext
 import java.util.LinkedList
 import java.util.Queue
-import java.util.Stack
 
 class RandomJokeImpl : RandomJoke {
     //joke queue, keeps 5 jokes ready to view, get new jokes in background
@@ -20,7 +16,7 @@ class RandomJokeImpl : RandomJoke {
     private val jokes: Queue<String> = LinkedList()
 
     //lock for joke stack
-    private val lock : Mutex = Mutex()
+    private val lock: Mutex = Mutex()
     private val jokeRequest: JokeRequest = JokeRequestImpl()
 
     @OptIn(ExperimentalCoroutinesApi::class)
